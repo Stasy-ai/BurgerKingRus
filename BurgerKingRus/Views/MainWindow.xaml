@@ -1,0 +1,24 @@
+﻿<Window x:Class="BurgerKingRus.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="BurgerKing Rus - Управление" Height="700" Width="1200">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Background="LightBlue" Margin="10">
+            <TextBlock Text="Меню" FontSize="16" FontWeight="Bold" Margin="0,10"/>
+            <Button Content="Профиль" Command="{Binding ShowProfileCommand}" Margin="0,5" Height="30"/>
+            <Button Content="Стоп-лист" Command="{Binding ShowStopListCommand}" Margin="0,5" Height="30"/>
+            <Button Content="Сотрудники" Command="{Binding ShowEmployeesCommand}" Margin="0,5" Height="30"/>
+            <Button Content="Расписание" Command="{Binding ShowScheduleCommand}" Margin="0,5" Height="30"/>
+            <Button Content="Ремонты" Command="{Binding ShowRepairsCommand}" Margin="0,5" Height="30"/>
+            <Button Content="Выход" Command="{Binding LogoutCommand}" Margin="0,20,0,5" Height="30" Background="LightCoral"/>
+        </StackPanel>
+
+        <ContentControl Grid.Column="1" Content="{Binding CurrentView}" Margin="10"/>
+    </Grid>
+</Window>
