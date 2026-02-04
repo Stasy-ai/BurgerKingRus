@@ -46,7 +46,46 @@ namespace BurgerKingRus.ViewModels
             }
         }
 
-        private bool CanLogin(object parameter) => !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(Password);
+		private void ExecuteLogin(object parameter)
+		{
+			if (_authService.Login(Username, Password))
+			{
+				MessageBox.Show("Успешный вход!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+				// Здесь откроем главное окно
+				OpenMainWindow();
+			}
+			else
+			{
+				MessageBox.Show("Неверный логин или пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+		}
+		private void ExecuteLogin(object parameter)
+		{
+			if (_authService.Login(Username, Password))
+			{
+				MessageBox.Show("Успешный вход!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+				// Здесь откроем главное окно
+				OpenMainWindow();
+			}
+			else
+			{
+				MessageBox.Show("Неверный логин или пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+		}
+		private void ExecuteLogin(object parameter)
+		{
+			if (_authService.Login(Username, Password))
+			{
+				MessageBox.Show("Успешный вход!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+				// Здесь откроем главное окно
+				OpenMainWindow();
+			}
+			else
+			{
+				MessageBox.Show("Неверный логин или пароль!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
+		}
+		private bool CanLogin(object parameter) => !string.IsNullOrWhiteSpace(Username) && !string.IsNullOrWhiteSpace(Password);
 
         private void OpenMainWindow()
         {
